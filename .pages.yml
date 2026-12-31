@@ -1,0 +1,65 @@
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: site_settings
+    label: 網站基本設定
+    type: file
+    path: data/settings.json
+    fields:
+      - { name: site_name, label: 網站名稱, type: string, required: true }
+      - { name: hero_title, label: 首頁主標題, type: string }
+      - { name: hero_subtitle, label: 首頁副標題, type: string }
+      - { name: welcome, label: 首頁歡迎詞, type: text }
+      - { name: hero_image, label: 首頁主視覺圖片, type: image }
+      - { name: address, label: 地址, type: string }
+      - { name: phone, label: 電話, type: string }
+      - { name: email, label: 電子郵件, type: string }
+      - { name: copyright, label: 版權宣告, type: string }
+
+  - name: notices
+    label: 公告管理
+    type: file
+    path: data/notices.json
+    list: true
+    fields:
+      - { name: title, label: 公告標題, type: string, required: true }
+      - { name: date, label: 公告日期, type: date }
+      - name: category
+        label: 公告分類
+        type: select
+        options:
+          values: [重要公告, 最新公告, 活動公告]
+      - { name: pinned, label: 重要公告置頂, type: boolean }
+      - { name: published, label: 顯示於網站, type: boolean }
+      - { name: summary, label: 公告摘要, type: text }
+      - { name: body, label: 公告內容, type: rich-text }
+
+  - name: gallery
+    label: 活動照片管理
+    type: file
+    path: data/gallery.json
+    list: true
+    fields:
+      - { name: title, label: 活動名稱, type: string, required: true }
+      - { name: date, label: 活動日期, type: date }
+      - { name: image, label: 活動照片, type: image }
+      - { name: description, label: 照片說明, type: text }
+      - { name: published, label: 顯示於網站, type: boolean }
+
+  - name: deities
+    label: 祭祀神明管理
+    type: file
+    path: data/deities.json
+    list: true
+    fields:
+      - { name: name, label: 神明名稱, type: string, required: true }
+      - name: floor
+        label: 所在樓層
+        type: select
+        options:
+          values: [大殿, 二樓, 三樓]
+      - { name: description, label: 神明介紹, type: rich-text }
+      - { name: image, label: 神尊照片, type: image }
+      - { name: published, label: 顯示於網站, type: boolean }
